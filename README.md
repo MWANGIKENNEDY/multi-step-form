@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# URL-Based Multi-Stage Form (Next.js)
 
-## Getting Started
+A learning-focused multi-stage form where the current step is controlled by URL search parameters instead of React state.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js** (App Router)
+- **React + TypeScript**
+- **Tailwind CSS**
+- **shadcn/ui**
+- **Framer Motion**
+
+## 🧠 Why Use URL Params?
+
+Using URL parameters:
+- Makes steps **shareable**
+- **Preserves state** on page refresh
+- Teaches **real-world navigation patterns**
+- Avoids unnecessary UI state
+
+**Example:** `/form?step=2` 
+
+## 🧩 Features
+
+- ✅ Step-based form navigation
+- ✅ URL-driven step control
+- ✅ Forward and backward navigation
+- ✅ Animated step transitions
+- ✅ Simple validation
+
+## 🏗 Project Structure
+
+```
+app/
+  └── page.tsx
+components/
+  ├── multi-step-form.tsx
+  ├── step-one.tsx
+  ├── step-two.tsx
+  └── step-three.tsx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔄 Step Control Logic
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```typescript
+const stepParam = Number(searchParams.get("step"))
+const step = stepParam >= 1 && stepParam <= 3 ? stepParam : 1
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The URL is the **single source of truth**.
 
-## Learn More
+## 🔀 Navigation (Next / Back)
 
-To learn more about Next.js, take a look at the following resources:
+```typescript
+router.push(`?step=${step + 1}`) // Next increases step
+router.push(`?step=${step - 1}`) // Back decreases step
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Browser back/forward buttons work naturally!
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ✨ Animations
 
-## Deploy on Vercel
+Framer Motion is used to animate step changes:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```jsx
+<motion.div
+  key={step}
+  initial={{ opacity: 0, x: 40 }}
+  animate={{ opacity: 1, x: 0 }}
+  exit={{ opacity: 0, x: -40 }}
+>
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🧪 Validation Strategy
+
+- Required fields validated before navigation
+- Validation logic lives in the parent component
+- No external form libraries used
+
+## 🚫 What This Project Avoids (Intentionally)
+
+- React Hook Form
+- Zod
+- Backend APIs
+- Database
+- Persistent storage
+
+## 🎓 Learning Outcomes
+
+You will learn:
+- How to read URL params in Next.js
+- How to navigate programmatically
+- How to design URL-driven UI state
+- How to animate route-based UI changes
+
+## 🚀 Getting Started
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+3. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+4. **Try the form:**
+   - Fill out step 1 and click "Next"
+   - Notice the URL changes to `?step=2`
+   - Try refreshing the page - you stay on step 2!
+   - Use browser back/forward buttons
+
+## 📋 Form Steps
+
+### Step 1: Personal Info
+- Full Name (required)
+- Email (required)
+
+### Step 2: Lead Info  
+- Company Name (required)
+- Lead Status: Contacted, Onboarded, Confirmed, Failed (required)
+
+### Step 3: Review & Submit
+- Display all entered values
+- Submit button (console.log only)
+
+## 🎯 Key Features Demonstrated
+
+- **URL-driven state management**
+- **Programmatic navigation with Next.js router**
+- **Form validation without external libraries**
+- **Smooth animations with Framer Motion**
+- **Clean component architecture**
